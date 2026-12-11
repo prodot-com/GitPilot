@@ -1,0 +1,550 @@
+{
+  "name": "gitdeck-vscode",
+  "displayName": "GitDeck",
+  "description": "Multi-repo Git management for VS Code: push, pull, fetch, commit and run any git command across all repositories in your workspace.",
+  "version": "0.1.0",
+  "publisher": "gitdeck",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "source control",
+    "scm",
+    "push",
+    "pull",
+    "fetch",
+    "multi-repo",
+    "monorepo",
+    "version control"
+  ],
+  "main": "./out/extension.js",
+  "bin": {
+    "gitdeck": "./bin/gitdeck.js"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "files": [
+    "out/**",
+    "bin/**",
+    "media/**",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test \"test/**/*.test.js\"",
+    "test:integration": "npm run compile && node test/integration/run.js",
+    "icons": "node scripts/make-icon.js",
+    "package": "vsce package",
+    "publish:marketplace": "vsce publish",
+    "prepublishOnly": "npm run compile"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "gitdeck",
+          "title": "GitDeck",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "gitdeck": [
+        {
+          "id": "gitdeck.repos",
+          "name": "Repositories",
+          "contextualTitle": "GitDeck"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "gitdeck.refresh",
+        "title": "Refresh Repositories",
+        "category": "GitDeck",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "gitdeck.pull",
+        "title": "Pull",
+        "category": "GitDeck",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "gitdeck.push",
+        "title": "Push",
+        "category": "GitDeck",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "gitdeck.fetch",
+        "title": "Fetch",
+        "category": "GitDeck",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "gitdeck.sync",
+        "title": "Sync (Pull then Push)",
+        "category": "GitDeck",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "gitdeck.pullAll",
+        "title": "Pull All Repositories",
+        "category": "GitDeck",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "gitdeck.pushAll",
+        "title": "Push All Repositories",
+        "category": "GitDeck",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "gitdeck.fetchAll",
+        "title": "Fetch All Repositories",
+        "category": "GitDeck",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "gitdeck.syncAll",
+        "title": "Sync All Repositories",
+        "category": "GitDeck",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "gitdeck.commit",
+        "title": "Commit",
+        "category": "GitDeck",
+        "icon": "$(check)"
+      },
+      {
+        "command": "gitdeck.commitAll",
+        "title": "Stage All & Commit...",
+        "category": "GitDeck"
+      },
+      {
+        "command": "gitdeck.commitAndPush",
+        "title": "Commit & Push...",
+        "category": "GitDeck"
+      },
+      {
+        "command": "gitdeck.stageAll",
+        "title": "Stage All Changes",
+        "category": "GitDeck",
+        "icon": "$(add)"
+      },
+      {
+        "command": "gitdeck.unstageAll",
+        "title": "Unstage All Changes",
+        "category": "GitDeck",
+        "icon": "$(remove)"
+      },
+      {
+        "command": "gitdeck.stage",
+        "title": "Stage",
+        "category": "GitDeck",
+        "icon": "$(add)"
+      },
+      {
+        "command": "gitdeck.unstage",
+        "title": "Unstage",
+        "category": "GitDeck",
+        "icon": "$(remove)"
+      },
+      {
+        "command": "gitdeck.discard",
+        "title": "Discard Changes",
+        "category": "GitDeck",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "gitdeck.openFile",
+        "title": "Open File",
+        "category": "GitDeck"
+      },
+      {
+        "command": "gitdeck.createBranch",
+        "title": "Create Branch...",
+        "category": "GitDeck",
+        "icon": "$(add)"
+      },
+      {
+        "command": "gitdeck.switchBranch",
+        "title": "Switch Branch...",
+        "category": "GitDeck",
+        "icon": "$(git-branch)"
+      },
+      {
+        "command": "gitdeck.deleteBranch",
+        "title": "Delete Branch...",
+        "category": "GitDeck",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "gitdeck.stash",
+        "title": "Stash Changes...",
+        "category": "GitDeck",
+        "icon": "$(archive)"
+      },
+      {
+        "command": "gitdeck.stashPop",
+        "title": "Pop Stash",
+        "category": "GitDeck",
+        "icon": "$(archive)"
+      },
+      {
+        "command": "gitdeck.log",
+        "title": "Show Log",
+        "category": "GitDeck",
+        "icon": "$(history)"
+      },
+      {
+        "command": "gitdeck.reset",
+        "title": "Reset...",
+        "category": "GitDeck",
+        "icon": "$(history)"
+      },
+      {
+        "command": "gitdeck.addRemote",
+        "title": "Add Remote...",
+        "category": "GitDeck",
+        "icon": "$(link)"
+      },
+      {
+        "command": "gitdeck.runCommand",
+        "title": "Run Git Command...",
+        "category": "GitDeck",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "gitdeck.openTerminal",
+        "title": "Open Git Terminal",
+        "category": "GitDeck",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "gitdeck.initRepo",
+        "title": "Initialize Repository",
+        "category": "GitDeck",
+        "icon": "$(repo)"
+      },
+      {
+        "command": "gitdeck.cloneRepo",
+        "title": "Clone Repository...",
+        "category": "GitDeck",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "gitdeck.showOutput",
+        "title": "Show Output",
+        "category": "GitDeck",
+        "icon": "$(output)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "gitdeck.refresh",
+          "when": "view == gitdeck.repos",
+          "group": "navigation@1"
+        },
+        {
+          "command": "gitdeck.pullAll",
+          "when": "view == gitdeck.repos",
+          "group": "navigation@2"
+        },
+        {
+          "command": "gitdeck.pushAll",
+          "when": "view == gitdeck.repos",
+          "group": "navigation@3"
+        },
+        {
+          "command": "gitdeck.cloneRepo",
+          "when": "view == gitdeck.repos",
+          "group": "1_new@1"
+        },
+        {
+          "command": "gitdeck.initRepo",
+          "when": "view == gitdeck.repos",
+          "group": "1_new@2"
+        },
+        {
+          "command": "gitdeck.runCommand",
+          "when": "view == gitdeck.repos",
+          "group": "2_tools@1"
+        },
+        {
+          "command": "gitdeck.showOutput",
+          "when": "view == gitdeck.repos",
+          "group": "9_misc@1"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "gitdeck.pull",
+          "when": "view == gitdeck.repos && viewItem =~ /^repo/",
+          "group": "inline@1"
+        },
+        {
+          "command": "gitdeck.push",
+          "when": "view == gitdeck.repos && viewItem =~ /^repo/",
+          "group": "inline@2"
+        },
+        {
+          "command": "gitdeck.sync",
+          "when": "view == gitdeck.repos && viewItem =~ /^repo/",
+          "group": "inline@3"
+        },
+        {
+          "command": "gitdeck.stage",
+          "when": "view == gitdeck.repos && viewItem == file-unstaged",
+          "group": "inline@1"
+        },
+        {
+          "command": "gitdeck.stage",
+          "when": "view == gitdeck.repos && viewItem == file-untracked",
+          "group": "inline@1"
+        },
+        {
+          "command": "gitdeck.unstage",
+          "when": "view == gitdeck.repos && viewItem == file-staged",
+          "group": "inline@1"
+        },
+        {
+          "command": "gitdeck.discard",
+          "when": "view == gitdeck.repos && viewItem =~ /^file-/",
+          "group": "inline@2"
+        },
+        {
+          "command": "gitdeck.fetch",
+          "when": "view == gitdeck.repos && viewItem =~ /^repo/",
+          "group": "1_git@1"
+        },
+        {
+          "command": "gitdeck.commitAll",
+          "when": "view == gitdeck.repos && viewItem =~ /^repo/",
+          "group": "1_git@2"
+        },
+        {
+          "command": "gitdeck.commitAndPush",
+          "when": "view == gitdeck.repos && viewItem =~ /^repo/",
+          "group": "1_git@3"
+        },
+        {
+          "command": "gitdeck.stageAll",
+          "when": "view == gitdeck.repos && viewItem =~ /^repo-dirty/",
+          "group": "1_git@4"
+        },
+        {
+          "command": "gitdeck.stash",
+          "when": "view == gitdeck.repos && viewItem =~ /^repo-dirty/",
+          "group": "1_git@5"
+        },
+        {
+          "command": "gitdeck.stashPop",
+          "when": "view == gitdeck.repos && viewItem =~ /^repo/",
+          "group": "1_git@6"
+        },
+        {
+          "command": "gitdeck.switchBranch",
+          "when": "view == gitdeck.repos && viewItem =~ /^repo/",
+          "group": "2_branch@1"
+        },
+        {
+          "command": "gitdeck.createBranch",
+          "when": "view == gitdeck.repos && viewItem =~ /^repo/",
+          "group": "2_branch@2"
+        },
+        {
+          "command": "gitdeck.deleteBranch",
+          "when": "view == gitdeck.repos && viewItem =~ /^repo/",
+          "group": "2_branch@3"
+        },
+        {
+          "command": "gitdeck.log",
+          "when": "view == gitdeck.repos && viewItem =~ /^repo/",
+          "group": "3_tools@1"
+        },
+        {
+          "command": "gitdeck.addRemote",
+          "when": "view == gitdeck.repos && viewItem =~ /^repo/",
+          "group": "3_tools@2"
+        },
+        {
+          "command": "gitdeck.reset",
+          "when": "view == gitdeck.repos && viewItem =~ /^repo/",
+          "group": "3_tools@3"
+        },
+        {
+          "command": "gitdeck.openTerminal",
+          "when": "view == gitdeck.repos && viewItem =~ /^repo/",
+          "group": "3_tools@4"
+        },
+        {
+          "command": "gitdeck.runCommand",
+          "when": "view == gitdeck.repos && viewItem =~ /^repo/",
+          "group": "3_tools@5"
+        },
+        {
+          "command": "gitdeck.unstageAll",
+          "when": "view == gitdeck.repos && viewItem == group-staged",
+          "group": "inline@1"
+        },
+        {
+          "command": "gitdeck.discard",
+          "when": "view == gitdeck.repos && viewItem == group-unstaged",
+          "group": "inline@1"
+        }
+      ],
+      "scm/title": [
+        {
+          "command": "gitdeck.sync",
+          "when": "scmProvider == gitdeck",
+          "group": "navigation@1"
+        },
+        {
+          "command": "gitdeck.pull",
+          "when": "scmProvider == gitdeck",
+          "group": "navigation@2"
+        },
+        {
+          "command": "gitdeck.push",
+          "when": "scmProvider == gitdeck",
+          "group": "navigation@3"
+        },
+        {
+          "command": "gitdeck.refresh",
+          "when": "scmProvider == gitdeck",
+          "group": "navigation@4"
+        },
+        {
+          "command": "gitdeck.pullAll",
+          "when": "scmProvider == gitdeck",
+          "group": "1_multi@1"
+        },
+        {
+          "command": "gitdeck.pushAll",
+          "when": "scmProvider == gitdeck",
+          "group": "1_multi@2"
+        },
+        {
+          "command": "gitdeck.runCommand",
+          "when": "scmProvider == gitdeck",
+          "group": "2_tools@1"
+        },
+        {
+          "command": "gitdeck.openTerminal",
+          "when": "scmProvider == gitdeck",
+          "group": "2_tools@2"
+        }
+      ],
+      "scm/resourceState/context": [
+        {
+          "command": "gitdeck.stage",
+          "when": "scmProvider == gitdeck && scmResourceGroup == working",
+          "group": "inline@1"
+        },
+        {
+          "command": "gitdeck.unstage",
+          "when": "scmProvider == gitdeck && scmResourceGroup == index",
+          "group": "inline@1"
+        },
+        {
+          "command": "gitdeck.discard",
+          "when": "scmProvider == gitdeck",
+          "group": "inline@2"
+        },
+        {
+          "command": "gitdeck.openFile",
+          "when": "scmProvider == gitdeck",
+          "group": "1_open@1"
+        }
+      ],
+      "scm/resourceGroup/context": [
+        {
+          "command": "gitdeck.stageAll",
+          "when": "scmProvider == gitdeck && scmResourceGroup == working",
+          "group": "inline@1"
+        },
+        {
+          "command": "gitdeck.unstageAll",
+          "when": "scmProvider == gitdeck && scmResourceGroup == index",
+          "group": "inline@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "GitDeck",
+      "properties": {
+        "gitdeck.scanNestedRepos": {
+          "type": "boolean",
+          "default": true,
+          "description": "Look for git repositories nested inside the workspace folders (not just the workspace folder root)."
+        },
+        "gitdeck.scanDepth": {
+          "type": "number",
+          "default": 2,
+          "minimum": 0,
+          "maximum": 6,
+          "description": "How many directory levels to scan when looking for nested repositories."
+        },
+        "gitdeck.pullStrategy": {
+          "type": "string",
+          "enum": [
+            "ff-only",
+            "rebase",
+            "merge"
+          ],
+          "enumDescriptions": [
+            "git pull --ff-only (refuses to create a merge commit)",
+            "git pull --rebase (replays local commits on top)",
+            "git pull --no-rebase (creates a merge commit when needed)"
+          ],
+          "default": "ff-only",
+          "description": "Strategy used by the Pull and Sync commands."
+        },
+        "gitdeck.autoRefreshInterval": {
+          "type": "number",
+          "default": 30,
+          "minimum": 0,
+          "maximum": 3600,
+          "description": "Seconds between automatic repository status refreshes. Set to 0 to disable."
+        },
+        "gitdeck.confirmDestructive": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask for confirmation before discarding changes, resetting or deleting branches."
+        },
+        "gitdeck.networkTimeout": {
+          "type": "number",
+          "default": 180,
+          "minimum": 10,
+          "maximum": 3600,
+          "description": "Timeout in seconds for network git operations such as push, pull, fetch and clone."
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^3.2.1",
+    "typescript": "^5.7.2"
+  }
+}
